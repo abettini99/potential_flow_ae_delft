@@ -165,11 +165,10 @@ section details > summary font { font-size: inherit; }
 section details > summary > b { font-weight: inherit; }
 
 /* TikZ diagrams (```tikz blocks), drawn by TikZJax. It draws black on white, so
-   the #tikz-dark filter (template.html) swaps black and white for the dark page.
-   Greys flip too, and pure red and pure blue stay the same; other colours shift. */
+   flip the lightness for the dark page; the hue turn keeps colours the same. */
 .tikz { margin: 1.5rem 0; text-align: center; }
 /* TeX draws at 10pt; zoom so labels match the page's text */
-.tikz svg { zoom: 1.25; max-width: 100%; height: auto; filter: url(#tikz-dark); }
+.tikz svg { zoom: 1.25; max-width: 100%; height: auto; filter: invert(1) hue-rotate(180deg); }
 
 /* [words](#name) pointing at a named diagram: dotted underline, and on hover
    a popup with a copy of the drawing (page.js) */
@@ -180,7 +179,7 @@ a.fig-ref { color: inherit; text-decoration: underline dotted var(--link); text-
   padding: 0.75rem; background: var(--bg); border: 1px solid #333; border-radius: 6px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
 }
-.fig-popup svg { display: block; zoom: 1.25; max-width: 100%; height: auto; filter: url(#tikz-dark); }
+.fig-popup svg { display: block; zoom: 1.25; max-width: 100%; height: auto; filter: invert(1) hue-rotate(180deg); }
 
 /* Inside a section: text on the left, its code (with sliders and plots) on the
    right. Each row lines a few markdown cells up with the code cells below them. */

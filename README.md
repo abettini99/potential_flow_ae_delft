@@ -45,7 +45,7 @@ angle = 0
 
 `# page:hide` on a slider cell shows only the sliders. A cell has sliders or an editor, not both. All of these are comments, so the notebook runs unchanged in Colab or Jupyter.
 
-**TikZ diagrams.** A ```` ```tikz ```` block in a markdown cell is drawn as a diagram on the page ([TikZJax](https://github.com/drgrice1/tikzjax) compiles it in the browser, and it is recoloured for the dark page: black and white swap, and pure `red` and `blue` stay as they are). Colab and JupyterLite show the code as it is.
+**TikZ diagrams.** A ```` ```tikz ```` block in a markdown cell is drawn as a diagram on the page ([TikZJax](https://github.com/drgrice1/tikzjax) compiles it in the browser, and it is recoloured for the dark page). Colab and JupyterLite show the code as it is.
 
 ````markdown
 ```tikz

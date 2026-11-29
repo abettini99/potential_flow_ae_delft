@@ -15,16 +15,6 @@
   <script defer src="page.js"></script>
 </head>
 <body>
-  <!-- TikZ diagrams are drawn black on white: this filter swaps black and white
-       for the dark page and leaves pure red and pure blue as they are (style.css) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="tikz-dark" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values=" 0 0 -1 0 1
-                                           -1 1 -1 0 1
-                                           -1 0  0 0 1
-                                            0 0  0 1 0"/>
-    </filter>
-  </svg>
   <main>
     <p class="back"><a href="https://abettini99.github.io/">&larr; Home</a></p>
 {{body}}
