@@ -36,6 +36,8 @@ code is wrapped in a tikzpicture. Colab shows the code as it is.
 Give a diagram a name with ```tikz {#name}; a link to it, [some words](#name),
 then shows the diagram in a small popup when the reader hovers over the words
 (and jumps to it when clicked). Colab shows a plain link.
+```tikz {.wide-only} and ```tikz {.narrow-only} show a diagram only on wide screens or
+only on phones (641 px is the line), so a wide drawing can have a stacked copy for phones.
 Citations: [@key] or \cite{key} in a markdown cell, with the entry in
 content/references.bib, becomes a numbered link like [1]; a References section
 is added at the end (see citations.py). Colab shows the key as written.
@@ -167,14 +169,24 @@ def html_sliders(sliders, rerun):
 
 # ---- TikZ diagrams ------------------------------------------------------------
 
-TIKZ_RE = re.compile(r"^```tikz[ \t]*(?:\{#([A-Za-z][\w-]*)\})?[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S)
+TIKZ_RE = re.compile(r"^```tikz[ \t]*(?:\{([^}\n]*)\})?[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S)
+# what may go between the braces: {#name}, {.wide-only}, {.narrow-only}, or a name and a class
+TIKZ_ATTR_RE = re.compile(r"#([A-Za-z][\w-]*)|\.(wide-only|narrow-only)")
 TIKZ_LIBRARY_RE = re.compile(r"^\s*\\usetikzlibrary\{([^}]*)\}\s*$", re.M)
 TIKZ_PACKAGE_RE = re.compile(r"^\s*\\usepackage(?:\[([^\]]*)\])?\{([^}]*)\}\s*$", re.M)
 
 
-def html_tikz(code, name=None):
+def html_tikz(code, attrs_src=None):
     """A ```tikz block as a <script type="text/tikz">, which TikZJax turns into an SVG.
-    A named block ({#name}) gets that id, so [words](#name) can point at it."""
+    A named block ({#name}) gets that id, so [words](#name) can point at it.
+    {.wide-only} / {.narrow-only} show the diagram only on wide screens / phones (style.css),
+    so a wide drawing can have a stacked version for phones."""
+    name, classes = None, []
+    for m in TIKZ_ATTR_RE.finditer(attrs_src or ""):
+        if m.group(1):
+            name = m.group(1)
+        else:
+            classes.append(m.group(2))
     libraries = [lib.strip() for m in TIKZ_LIBRARY_RE.finditer(code) for lib in m.group(1).split(",")]
     packages = {pkg.strip(): m.group(1) or "" for m in TIKZ_PACKAGE_RE.finditer(code)
                 for pkg in m.group(2).split(",")}
@@ -189,7 +201,8 @@ def html_tikz(code, name=None):
     if packages:
         attrs += f' data-tex-packages="{html.escape(json.dumps(packages))}"'
     div_id = f' id="{name}"' if name else ""
-    return f'<div class="tikz"{div_id}><script type="text/tikz"{attrs}>\n{code}\n</script></div>'
+    div_class = " ".join(["tikz", *classes])
+    return f'<div class="{div_class}"{div_id}><script type="text/tikz"{attrs}>\n{code}\n</script></div>'
 
 
 def markdown(src, cites):
