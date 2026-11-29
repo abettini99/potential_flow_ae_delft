@@ -60,6 +60,8 @@ Write just the drawing commands, or a whole `\begin{tikzpicture}...\end{tikzpict
 
 To point back at a diagram, name it with ```` ```tikz {#name} ```` and link some words to it: `[as drawn earlier](#name)`. On the page, hovering over the words shows the diagram in a small popup, and clicking jumps to it. Colab shows a plain link.
 
+A diagram that is too wide for a phone can have a second version for phones: mark the wide one ```` ```tikz {.wide-only} ```` (it can keep its name: `{#name .wide-only}`) and the phone one ```` ```tikz {.narrow-only} ````. Screens up to 640 px wide show the phone version, wider screens the other. Colab shows both blocks of code.
+
 **Citations.** Put the entry in `content/references.bib` and cite it in a markdown cell by its key, pandoc style or LaTeX style:
 
 | In the cell | On the page |

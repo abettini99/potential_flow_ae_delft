@@ -169,6 +169,9 @@ section details > summary > b { font-weight: inherit; }
 .tikz { margin: 1.5rem 0; text-align: center; }
 /* TeX draws at 10pt; zoom so labels match the page's text */
 .tikz svg { zoom: 1.25; max-width: 100%; height: auto; filter: invert(1) hue-rotate(180deg); }
+/* ```tikz {.wide-only} / {.narrow-only}: a wide drawing and its stacked version for phones */
+@media (max-width: 640px) { .tikz.wide-only { display: none; } }
+@media (min-width: 641px) { .tikz.narrow-only { display: none; } }
 
 /* [words](#name) pointing at a named diagram: dotted underline, and on hover
    a popup with a copy of the drawing (page.js) */
